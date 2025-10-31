@@ -3,9 +3,9 @@ from . import __version__ as app_version
 app_name = "frappe_halloween"
 app_title = "Frappe Halloween"
 app_publisher = "Nipuna Rangika"
-app_description = "Frappe Halloween Theme"
-app_icon = "octicon octicon-file-directory"
-app_color = "grey"
+app_description = "Dark & Spooky Halloween Theme with Animated Halloween Elements for Frappe/ERPNext"
+app_icon = "fa fa-magic"
+app_color = "#ff6b35"
 app_email = "nipunanr@gmail.com"
 app_license = "MIT"
 
@@ -13,12 +13,20 @@ app_license = "MIT"
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/frappe_halloween/css/frappe_halloween.css"
-# app_include_js = "/assets/frappe_halloween/js/frappe_halloween.js"
+app_include_css = [
+	"/assets/frappe_halloween/css/themes/halloween.css"
+]
+app_include_js = [
+	"/assets/frappe_halloween/js/halloween.js"
+]
 
 # include js, css files in header of web template
-# web_include_css = "/assets/frappe_halloween/css/frappe_halloween.css"
-# web_include_js = "/assets/frappe_halloween/js/frappe_halloween.js"
+web_include_css = [
+	"/assets/frappe_halloween/css/themes/halloween.css"
+]
+web_include_js = [
+	"/assets/frappe_halloween/js/halloween.js"
+]
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "frappe_halloween/public/scss/website"

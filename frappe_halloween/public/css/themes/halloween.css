@@ -1,0 +1,2328 @@
+/* ===========================
+   FRAPPE HALLOWEEN THEME
+   Dark & Spooky Halloween Theme with Animations
+   ========================== */
+
+/* CSS Variables for Halloween Theme */
+:root {
+  /* Halloween Dark Colors */
+  --halloween-primary: #ff6b35; /* Pumpkin Orange */
+  --halloween-secondary: #8b4b9c; /* Dark Purple */
+  --halloween-dark: #1a0d1a; /* Very Dark Purple */
+  --halloween-darker: #0f0617; /* Almost Black */
+  --halloween-accent: #ffcc02; /* Golden Yellow */
+  --halloween-blood: #8b0000; /* Dark Red */
+  --halloween-ghost: #f8f8ff; /* Ghost White */
+  --halloween-shadow: #2e0845; /* Deep Shadow Purple */
+  
+  /* Gradients */
+  --halloween-gradient-bg: linear-gradient(135deg, var(--halloween-dark) 0%, var(--halloween-darker) 50%, var(--halloween-shadow) 100%);
+  --halloween-gradient-card: linear-gradient(145deg, #2a1a3a, #1a0d1a);
+  
+  /* Animations */
+  --halloween-bounce: bounce 2s ease-in-out infinite;
+  --halloween-float: float 3s ease-in-out infinite;
+  --halloween-glow: glow 2s ease-in-out infinite alternate;
+}
+
+/* Global Theme Override */
+html, body {
+  background: var(--halloween-gradient-bg) !important;
+  background-attachment: fixed !important;
+  color: var(--halloween-ghost) !important;
+  font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  position: relative;
+  overflow-x: hidden;
+  min-height: 100vh !important;
+}
+
+/* Fix for white space when scrolling */
+html {
+  background: var(--halloween-gradient-bg) !important;
+}
+
+#body {
+  background: var(--halloween-gradient-bg) !important;
+  min-height: 100vh !important;
+}
+
+/* Halloween Background Effects */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(139, 75, 156, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 60%, rgba(255, 204, 2, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -2;
+}
+
+/* Navbar Styling */
+.navbar, .navbar-light {
+  background: var(--halloween-gradient-card) !important;
+  box-shadow: 0 4px 20px rgba(255, 107, 53, 0.3) !important;
+}
+
+.navbar-brand, .navbar-nav .nav-link {
+  color: var(--halloween-ghost) !important;
+  font-weight: 600 !important;
+  font-size: 16px !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8) !important;
+  transition: all 0.3s ease !important;
+}
+
+.navbar-nav .nav-link:hover {
+  color: var(--halloween-primary) !important;
+  text-shadow: 0 0 8px var(--halloween-primary) !important;
+}
+
+/* Page Header Styling */
+.page-head, .page-title, .page-header {
+  background: var(--halloween-gradient-card) !important;
+  color: var(--halloween-ghost) !important;
+  font-weight: 700 !important;
+  font-size: 24px !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8) !important;
+  padding: 15px 20px !important;
+  border-radius: 10px !important;
+  margin-bottom: 20px !important;
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.2) !important;
+}
+
+/* Page Head Flex Container */
+.page-head.flex {
+  background: var(--halloween-gradient-card) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 6px 20px rgba(139, 75, 156, 0.3) !important;
+  margin-bottom: 20px !important;
+  padding: 20px !important;
+}
+
+.page-head-content {
+  background: transparent !important;
+}
+
+/* Page Title Area */
+.title-area, .title-text {
+  color: var(--halloween-accent) !important;
+  font-weight: 700 !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8) !important;
+}
+
+.title-text h3, .page-title h3 {
+  color: var(--halloween-accent) !important;
+  font-weight: 700 !important;
+  font-size: 28px !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8) !important;
+  margin: 0 !important;
+}
+
+/* Sidebar Toggle */
+.sidebar-toggle-btn {
+  background: rgba(15, 6, 23, 0.8) !important;
+  border-radius: 8px !important;
+  padding: 8px !important;
+  margin-right: 15px !important;
+  transition: all 0.3s ease !important;
+}
+
+.sidebar-toggle-btn:hover {
+  background: rgba(255, 107, 53, 0.3) !important;
+  transform: scale(1.1) !important;
+}
+
+.sidebar-toggle-btn svg,
+.sidebar-toggle-placeholder,
+.sidebar-toggle-icon svg {
+  fill: var(--halloween-primary) !important;
+  color: var(--halloween-primary) !important;
+  stroke: var(--halloween-primary) !important;
+  filter: drop-shadow(0 0 4px var(--halloween-primary)) !important;
+}
+
+.sidebar-toggle-btn:hover svg,
+.sidebar-toggle-btn:hover .sidebar-toggle-placeholder,
+.sidebar-toggle-btn:hover .sidebar-toggle-icon svg {
+  fill: var(--halloween-accent) !important;
+  color: var(--halloween-accent) !important;
+  stroke: var(--halloween-accent) !important;
+  filter: drop-shadow(0 0 6px var(--halloween-accent)) !important;
+}
+
+.page-head .page-title, .page-header .page-title {
+  color: var(--halloween-accent) !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8) !important;
+  font-weight: 700 !important;
+}
+
+/* Breadcrumb styling */
+.breadcrumb {
+  background: rgba(26, 13, 26, 0.8) !important;
+  border-radius: 8px !important;
+  padding: 10px 15px !important;
+}
+
+.breadcrumb-item, .breadcrumb-item a {
+  color: var(--halloween-ghost) !important;
+  font-weight: 500 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6) !important;
+}
+
+.breadcrumb-item.active {
+  color: var(--halloween-accent) !important;
+}
+
+/* Navbar Breadcrumbs */
+.navbar-nav#navbar-breadcrumbs, 
+.nav.navbar-nav#navbar-breadcrumbs {
+  background: rgba(26, 13, 26, 0.8) !important;
+  border-radius: 8px !important;
+  padding: 5px 10px !important;
+  margin: 5px !important;
+}
+
+.navbar-nav#navbar-breadcrumbs li, 
+.nav.navbar-nav#navbar-breadcrumbs li {
+  background: transparent !important;
+  margin-right: 5px !important;
+}
+
+.navbar-nav#navbar-breadcrumbs li a, 
+.nav.navbar-nav#navbar-breadcrumbs li a {
+  color: var(--halloween-ghost) !important;
+  font-weight: 500 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+  padding: 5px 10px !important;
+  border-radius: 6px !important;
+  transition: all 0.3s ease !important;
+  text-decoration: none !important;
+}
+
+.navbar-nav#navbar-breadcrumbs li a:hover, 
+.nav.navbar-nav#navbar-breadcrumbs li a:hover {
+  background: rgba(255, 107, 53, 0.2) !important;
+  color: var(--halloween-accent) !important;
+}
+
+/* Sidebar Styling */
+.layout-side-section, .sidebar-section {
+  background: var(--halloween-gradient-card) !important;
+  box-shadow: 4px 0 20px rgba(139, 75, 156, 0.2) !important;
+}
+
+.sidebar-section .sidebar-item, .desk-sidebar .sidebar-item {
+  color: var(--halloween-ghost) !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+  transition: all 0.3s ease !important;
+  border-radius: 8px !important;
+  margin: 4px 8px !important;
+  padding: 10px 12px !important;
+}
+
+.sidebar-section .sidebar-item:hover, .desk-sidebar .sidebar-item:hover {
+  background: rgba(255, 107, 53, 0.2) !important;
+  color: var(--halloween-accent) !important;
+  transform: translateX(5px) !important;
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3) !important;
+}
+
+/* Sidebar Icons - Including SVG */
+.sidebar-section .sidebar-item .icon, 
+.desk-sidebar .sidebar-item .icon,
+.sidebar-section .sidebar-item i,
+.desk-sidebar .sidebar-item i,
+.sidebar-section .sidebar-item svg,
+.desk-sidebar .sidebar-item svg,
+.sidebar-section .sidebar-item svg.icon,
+.desk-sidebar .sidebar-item svg.icon {
+  color: var(--halloween-primary) !important;
+  fill: var(--halloween-primary) !important;
+  stroke: var(--halloween-primary) !important;
+  font-size: 16px !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin-right: 8px !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8) !important;
+  filter: drop-shadow(0 0 3px var(--halloween-primary)) !important;
+}
+
+.sidebar-section .sidebar-item:hover .icon,
+.desk-sidebar .sidebar-item:hover .icon,
+.sidebar-section .sidebar-item:hover i,
+.desk-sidebar .sidebar-item:hover i,
+.sidebar-section .sidebar-item:hover svg,
+.desk-sidebar .sidebar-item:hover svg,
+.sidebar-section .sidebar-item:hover svg.icon,
+.desk-sidebar .sidebar-item:hover svg.icon {
+  color: var(--halloween-accent) !important;
+  fill: var(--halloween-accent) !important;
+  stroke: var(--halloween-accent) !important;
+  filter: drop-shadow(0 0 6px var(--halloween-accent)) !important;
+  transform: scale(1.1) !important;
+}
+
+/* Active sidebar item - Generic for all modules */
+.sidebar-section .sidebar-item.active,
+.desk-sidebar .sidebar-item.active,
+.sidebar-item.selected,
+.sidebar-item[aria-current="page"],
+.standard-sidebar-item.active,
+.standard-sidebar-item.selected {
+  background: var(--halloween-primary) !important;
+  color: var(--halloween-ghost) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4) !important;
+  border-radius: 8px !important;
+}
+
+/* Remove specific module highlighting to make it generic */
+.sidebar-section .sidebar-item:not(.active):not(.selected),
+.desk-sidebar .sidebar-item:not(.active):not(.selected),
+.standard-sidebar-item:not(.active):not(.selected) {
+  background: transparent !important;
+}
+
+/* Sidebar labels */
+.sidebar-section .sidebar-item .sidebar-item-label,
+.desk-sidebar .sidebar-item .sidebar-item-label {
+  color: var(--halloween-ghost) !important;
+  font-weight: 500 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Main Content Area */
+.layout-main-section, .page-container {
+  background: transparent !important;
+  color: var(--halloween-ghost) !important;
+}
+
+/* Cards and Forms */
+.card, .frappe-card, .widget, .form-section {
+  background: var(--halloween-gradient-card) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 25px rgba(139, 75, 156, 0.3) !important;
+  color: var(--halloween-ghost) !important;
+  transition: all 0.3s ease !important;
+}
+
+.card:hover, .frappe-card:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 15px 35px rgba(255, 107, 53, 0.4) !important;
+}
+
+.card-header, .form-section-heading, .card-title, .widget-title {
+  color: var(--halloween-accent) !important;
+  font-weight: 700 !important;
+  font-size: 18px !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8) !important;
+  padding: 15px 20px !important;
+  margin-bottom: 15px !important;
+}
+
+/* Card Title Specific Styling */
+.card .card-title, .frappe-card .card-title, .widget .widget-title {
+  color: var(--halloween-accent) !important;
+  font-weight: 700 !important;
+  font-size: 20px !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8) !important;
+  margin-bottom: 10px !important;
+  padding: 10px 0 !important;
+}
+
+/* Card Body Text */
+.card-body, .card-text, .widget-content {
+  color: var(--halloween-ghost) !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Form Labels */
+.form-label, .control-label, label {
+  color: var(--halloween-accent) !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+  margin-bottom: 5px !important;
+}
+
+/* Help Text */
+.help-box, .form-text, small.text-muted {
+  color: rgba(248, 248, 255, 0.8) !important;
+  font-weight: 400 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Buttons */
+.btn-primary, .btn.btn-primary {
+  background: linear-gradient(45deg, var(--halloween-primary), var(--halloween-secondary)) !important;
+  border: none !important;
+  color: var(--halloween-ghost) !important;
+  border-radius: 25px !important;
+  padding: 8px 20px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3) !important;
+}
+
+.btn-primary:hover, .btn.btn-primary:hover {
+  transform: translateY(-2px) scale(1.05) !important;
+  box-shadow: 0 8px 25px rgba(255, 107, 53, 0.5) !important;
+  text-shadow: 0 0 10px var(--halloween-ghost) !important;
+}
+
+.btn-secondary {
+  background: var(--halloween-shadow) !important;
+  border: 1px solid var(--halloween-secondary) !important;
+  color: var(--halloween-ghost) !important;
+  border-radius: 25px !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-secondary:hover {
+  background: var(--halloween-secondary) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Forms and Inputs */
+.form-control, .input-with-feedback {
+  background: rgba(26, 13, 26, 0.8) !important;
+  color: var(--halloween-ghost) !important;
+  border-radius: 8px !important;
+  transition: all 0.3s ease !important;
+}
+
+.form-control:focus, .input-with-feedback:focus {
+  background: rgba(26, 13, 26, 0.95) !important;
+  box-shadow: 0 0 0 0.2rem rgba(255, 107, 53, 0.25) !important;
+  color: var(--halloween-ghost) !important;
+}
+
+.form-control::placeholder {
+  color: rgba(248, 248, 255, 0.6) !important;
+}
+
+/* Tables */
+.table, .datatable {
+  background: rgba(15, 6, 23, 0.6) !important;
+  color: var(--halloween-ghost) !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+table.table, div[data-fieldtype="Table"] table {
+  background: rgba(15, 6, 23, 0.6) !important;
+}
+
+.table thead th {
+  background: rgba(139, 75, 156, 0.4) !important;
+  color: var(--halloween-accent) !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+}
+
+.table tbody tr {
+  background: rgba(26, 13, 26, 0.6) !important;
+  transition: all 0.3s ease !important;
+}
+
+.table tbody tr:nth-child(even) {
+  background: rgba(15, 6, 23, 0.3) !important;
+}
+
+.table tbody tr:hover {
+  background: rgba(255, 107, 53, 0.1) !important;
+  transform: scale(1.02) !important;
+}
+
+.table tbody td {
+  color: var(--halloween-ghost) !important;
+}
+
+/* Table Cell Inputs */
+.table td input, .table td textarea, .table td select,
+table td input, table td textarea, table td select {
+  background: rgba(15, 6, 23, 0.8) !important;
+  color: var(--halloween-ghost) !important;
+  border: 1px solid var(--halloween-secondary) !important;
+  border-radius: 4px !important;
+}
+
+.table td input:focus, .table td textarea:focus, .table td select:focus,
+table td input:focus, table td textarea:focus, table td select:focus {
+  background: rgba(15, 6, 23, 0.9) !important;
+  border-color: var(--halloween-primary) !important;
+  box-shadow: 0 0 8px rgba(255, 107, 53, 0.4) !important;
+}
+
+/* Table Headers */
+.table-header {
+  background: rgba(139, 75, 156, 0.3) !important;
+  color: var(--halloween-accent) !important;
+}
+
+/* Table Responsive Wrapper */
+.table-responsive {
+  background: transparent !important;
+}
+
+/* Form Grid Container */
+.form-grid, .frappe-control[data-fieldtype="Table"] {
+  background: var(--halloween-gradient-card) !important;
+  border-radius: 12px !important;
+  padding: 15px !important;
+  box-shadow: 0 8px 25px rgba(139, 75, 156, 0.3) !important;
+}
+
+.grid-description {
+  color: rgba(248, 248, 255, 0.7) !important;
+  background: transparent !important;
+}
+
+.grid-custom-buttons, .grid-field {
+  background: transparent !important;
+}
+
+/* Grid Elements */
+.grid-heading-row, .grid-row {
+  background: rgba(15, 6, 23, 0.8) !important;
+  color: var(--halloween-ghost) !important;
+  border-radius: 8px !important;
+  margin-bottom: 5px !important;
+}
+
+.data-row, .row {
+  background: transparent !important;
+  color: var(--halloween-ghost) !important;
+}
+
+.row-index {
+  background: rgba(15, 6, 23, 0.8) !important;
+  color: var(--halloween-accent) !important;
+  font-weight: 600 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+  border-radius: 6px 0 0 6px !important;
+}
+
+.grid-static-col, .col.grid-static-col {
+  background: rgba(26, 13, 26, 0.6) !important;
+  color: var(--halloween-ghost) !important;
+  transition: all 0.3s ease !important;
+  padding: 8px 12px !important;
+}
+
+.grid-static-col:hover, .col.grid-static-col:hover {
+  background: rgba(255, 107, 53, 0.1) !important;
+}
+
+.static-area {
+  background: transparent !important;
+  color: var(--halloween-ghost) !important;
+  font-weight: 500 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6) !important;
+}
+
+.field-area {
+  background: transparent !important;
+}
+
+/* Grid Body */
+.grid-body {
+  background: rgba(15, 6, 23, 0.6) !important;
+  border-radius: 8px !important;
+  padding: 10px !important;
+  margin: 10px 0 !important;
+}
+
+.rows {
+  background: transparent !important;
+}
+
+/* Grid Row Checkboxes */
+.grid-row-check {
+  background: rgba(15, 6, 23, 0.9) !important;
+  border: 1px solid var(--halloween-secondary) !important;
+  border-radius: 4px !important;
+}
+
+/* Sortable Handle */
+.sortable-handle {
+  background: rgba(15, 6, 23, 0.8) !important;
+  color: var(--halloween-accent) !important;
+}
+
+/* Grid Links */
+.grid-static-col a, .static-area a {
+  color: var(--halloween-primary) !important;
+  text-decoration: none !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+}
+
+.grid-static-col a:hover, .static-area a:hover {
+  color: var(--halloween-accent) !important;
+  text-shadow: 0 0 8px var(--halloween-accent) !important;
+}
+
+/* Grid Empty State */
+.grid-empty {
+  background: transparent !important;
+  color: rgba(248, 248, 255, 0.7) !important;
+  padding: 20px !important;
+}
+
+.grid-empty-illustration {
+  filter: brightness(0.7) sepia(1) hue-rotate(25deg) !important;
+  opacity: 0.6 !important;
+}
+
+/* Grid Footer */
+.grid-footer {
+  background: rgba(15, 6, 23, 0.6) !important;
+  border-radius: 8px !important;
+  padding: 10px 15px !important;
+  margin-top: 10px !important;
+}
+
+.grid-buttons {
+  background: transparent !important;
+}
+
+.grid-pagination {
+  background: transparent !important;
+  color: var(--halloween-ghost) !important;
+}
+
+/* Grid Action Buttons */
+.grid-add-row, .grid-add-multiple-rows, 
+.grid-remove-rows, .grid-remove-all-rows,
+.grid-download, .grid-upload {
+  background: rgba(15, 6, 23, 0.9) !important;
+  color: var(--halloween-ghost) !important;
+  border: 1px solid var(--halloween-secondary) !important;
+  border-radius: 6px !important;
+  transition: all 0.3s ease !important;
+}
+
+.grid-add-row:hover, .grid-add-multiple-rows:hover {
+  background: rgba(255, 107, 53, 0.3) !important;
+  color: var(--halloween-accent) !important;
+}
+
+.grid-remove-rows:hover, .grid-remove-all-rows:hover {
+  background: rgba(139, 0, 0, 0.5) !important;
+  color: var(--halloween-ghost) !important;
+}
+
+/* Edit Grid Row */
+.btn-open-row {
+  background: transparent !important;
+}
+
+.edit-grid-row {
+  color: rgba(248, 248, 255, 0.8) !important;
+  font-size: 11px !important;
+}
+
+/* Alerts and Notifications */
+.alert {
+  border-radius: 12px !important;
+  border: none !important;
+  color: var(--halloween-ghost) !important;
+}
+
+.alert-success {
+  background: linear-gradient(45deg, #2d5a2d, var(--halloween-secondary)) !important;
+}
+
+.alert-danger {
+  background: linear-gradient(45deg, var(--halloween-blood), var(--halloween-secondary)) !important;
+}
+
+.alert-warning {
+  background: linear-gradient(45deg, #b8860b, var(--halloween-primary)) !important;
+}
+
+.alert-info {
+  background: linear-gradient(45deg, var(--halloween-secondary), var(--halloween-primary)) !important;
+}
+
+/* Modals */
+.modal-content {
+  background: var(--halloween-gradient-card) !important;
+  border-radius: 15px !important;
+  color: var(--halloween-ghost) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8) !important;
+}
+
+.modal-header {
+  background: var(--halloween-gradient-card) !important;
+  border-radius: 13px 13px 0 0 !important;
+}
+
+.modal-title {
+  color: var(--halloween-ghost) !important;
+  font-weight: 600 !important;
+}
+
+/* Text Colors */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--halloween-accent) !important;
+  font-weight: 700 !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8) !important;
+  margin-bottom: 15px !important;
+}
+
+h1 {
+  font-size: 2.5rem !important;
+  color: var(--halloween-accent) !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8) !important;
+}
+
+h2 {
+  font-size: 2rem !important;
+}
+
+h3 {
+  font-size: 1.75rem !important;
+}
+
+h4 {
+  font-size: 1.5rem !important;
+}
+
+h5 {
+  font-size: 1.25rem !important;
+}
+
+h6 {
+  font-size: 1rem !important;
+}
+
+.text-muted {
+  color: rgba(248, 248, 255, 0.8) !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* General text improvement */
+p, span, div {
+  color: var(--halloween-ghost) !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Strong emphasis */
+strong, b {
+  color: var(--halloween-accent) !important;
+  font-weight: 700 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Links */
+a, .link {
+  color: var(--halloween-primary) !important;
+  transition: all 0.3s ease !important;
+}
+
+a:hover, .link:hover {
+  color: var(--halloween-accent) !important;
+  text-decoration: none !important;
+  text-shadow: 0 0 8px var(--halloween-accent) !important;
+}
+
+/* Progress Bars */
+.progress {
+  background: var(--halloween-shadow) !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+
+.progress-bar {
+  background: linear-gradient(45deg, var(--halloween-primary), var(--halloween-accent)) !important;
+  animation: var(--halloween-glow) !important;
+}
+
+/* Badges */
+.badge {
+  background: var(--halloween-primary) !important;
+  color: var(--halloween-ghost) !important;
+  border-radius: 15px !important;
+  padding: 4px 8px !important;
+  font-weight: 600 !important;
+}
+
+/* Dropdown Menus */
+.dropdown-menu {
+  background: var(--halloween-gradient-card) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 25px rgba(139, 75, 156, 0.4) !important;
+  border: 1px solid var(--halloween-secondary) !important;
+  padding: 8px !important;
+}
+
+.dropdown-menu-right {
+  background: var(--halloween-gradient-card) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 25px rgba(139, 75, 156, 0.4) !important;
+}
+
+.grey-link, .dropdown-item {
+  color: var(--halloween-ghost) !important;
+  background: transparent !important;
+  padding: 8px 12px !important;
+  border-radius: 6px !important;
+  transition: all 0.3s ease !important;
+  font-weight: 500 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6) !important;
+}
+
+.grey-link:hover, .dropdown-item:hover {
+  background: rgba(255, 107, 53, 0.2) !important;
+  color: var(--halloween-accent) !important;
+  transform: translateX(5px) !important;
+  text-decoration: none !important;
+}
+
+/* Menu Item Icons */
+.menu-item-icon svg {
+  fill: var(--halloween-primary) !important;
+  color: var(--halloween-primary) !important;
+  stroke: var(--halloween-primary) !important;
+  filter: drop-shadow(0 0 3px var(--halloween-primary)) !important;
+  margin-right: 8px !important;
+}
+
+.dropdown-item:hover .menu-item-icon svg {
+  fill: var(--halloween-accent) !important;
+  color: var(--halloween-accent) !important;
+  stroke: var(--halloween-accent) !important;
+  filter: drop-shadow(0 0 6px var(--halloween-accent)) !important;
+}
+
+/* Menu Item Labels */
+.menu-item-label {
+  color: var(--halloween-ghost) !important;
+  font-weight: 500 !important;
+}
+
+.dropdown-item:hover .menu-item-label {
+  color: var(--halloween-accent) !important;
+}
+
+/* Keyboard Shortcuts */
+kbd {
+  background: rgba(15, 6, 23, 0.9) !important;
+  color: var(--halloween-primary) !important;
+  border-radius: 4px !important;
+  padding: 2px 6px !important;
+  font-size: 11px !important;
+  border: 1px solid var(--halloween-secondary) !important;
+}
+
+/* Dropdown Divider */
+.dropdown-divider {
+  border-color: var(--halloween-secondary) !important;
+  margin: 5px 0 !important;
+}
+
+.dropdown-item {
+  color: var(--halloween-ghost) !important;
+  transition: all 0.3s ease !important;
+}
+
+.dropdown-item:hover {
+  background: rgba(255, 107, 53, 0.2) !important;
+  color: var(--halloween-accent) !important;
+}
+
+/* Animations */
+@keyframes bounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -8px, 0);
+  }
+  70% {
+    transform: translate3d(0, -4px, 0);
+  }
+  90% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 5px var(--halloween-primary);
+  }
+  to {
+    box-shadow: 0 0 20px var(--halloween-primary), 0 0 30px var(--halloween-primary);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Halloween Decorative Elements */
+.halloween-decoration {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.7;
+}
+
+.halloween-pumpkin {
+  animation: var(--halloween-float);
+  font-size: 2rem;
+}
+
+.halloween-ghost {
+  animation: var(--halloween-bounce);
+  font-size: 1.5rem;
+}
+
+.halloween-bat {
+  animation: float 4s ease-in-out infinite;
+  font-size: 1.2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .halloween-decoration {
+    display: none;
+  }
+  
+  .card:hover, .frappe-card:hover {
+    transform: none !important;
+  }
+  
+  .btn-primary:hover, .btn.btn-primary:hover {
+    transform: none !important;
+  }
+}
+
+/* Dark Mode Compatibility */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: var(--halloween-gradient-bg) !important;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--halloween-darker);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, var(--halloween-primary), var(--halloween-secondary));
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, var(--halloween-secondary), var(--halloween-accent));
+}
+
+/* Frappe List and Loading Elements */
+.frappe-list {
+  background: transparent !important;
+  color: var(--halloween-ghost) !important;
+}
+
+.result {
+  background: transparent !important;
+}
+
+/* Loading Overlay Fix */
+.freeze {
+  background: rgba(26, 13, 26, 0.9) !important;
+  color: var(--halloween-ghost) !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+  border-radius: 8px !important;
+  padding: 20px !important;
+  z-index: 1000 !important;
+}
+
+/* When freeze is hidden, ensure it doesn't interfere */
+.freeze[style*="display: none"] {
+  display: none !important;
+  visibility: hidden !important;
+  position: absolute !important;
+  top: -9999px !important;
+}
+
+/* List Rows */
+.list-row, .list-row-container {
+  background: rgba(26, 13, 26, 0.6) !important;
+  border-radius: 8px !important;
+  margin-bottom: 5px !important;
+  transition: all 0.3s ease !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.list-row:hover, .list-row-container:hover {
+  background: rgba(255, 107, 53, 0.1) !important;
+  transform: translateX(5px) !important;
+}
+
+.list-row-col, .list-row .list-subject {
+  color: var(--halloween-ghost) !important;
+  font-weight: 500 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* List Header and Structure */
+.list-row-head, .level.list-row-head {
+  background: var(--halloween-gradient-card) !important;
+  color: var(--halloween-accent) !important;
+  font-weight: 600 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+  border-radius: 8px !important;
+  padding: 10px !important;
+  margin-bottom: 10px !important;
+}
+
+.list-header-subject {
+  background: transparent !important;
+  color: var(--halloween-accent) !important;
+}
+
+.level, .level-left, .level-right {
+  background: transparent !important;
+}
+
+.level-item {
+  color: var(--halloween-ghost) !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* List Count */
+.list-count {
+  color: var(--halloween-primary) !important;
+  font-weight: 600 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* List Checkboxes */
+.list-check-all, .list-row-checkbox {
+  background: rgba(15, 6, 23, 0.9) !important;
+  border: 1px solid var(--halloween-secondary) !important;
+  border-radius: 4px !important;
+}
+
+/* List Subject Links */
+.list-subject a, .list-row-col a {
+  color: var(--halloween-primary) !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+}
+
+.list-subject a:hover, .list-row-col a:hover {
+  color: var(--halloween-accent) !important;
+  text-shadow: 0 0 8px var(--halloween-accent) !important;
+}
+
+/* List Sidebar Comprehensive Styling */
+.list-sidebar, .overlay-sidebar {
+  background: var(--halloween-gradient-card) !important;
+  border-radius: 12px !important;
+  box-shadow: 4px 0 20px rgba(139, 75, 156, 0.3) !important;
+  color: var(--halloween-ghost) !important;
+  padding: 15px !important;
+}
+
+.sidebar-menu, .list-unstyled {
+  background: transparent !important;
+  color: var(--halloween-ghost) !important;
+}
+
+/* Sidebar Sections */
+.sidebar-section {
+  background: rgba(15, 6, 23, 0.6) !important;
+  border-radius: 10px !important;
+  padding: 15px !important;
+  margin-bottom: 15px !important;
+}
+
+.views-section, .filter-section, .save-filter-section {
+  background: rgba(15, 6, 23, 0.6) !important;
+  border-radius: 10px !important;
+  padding: 15px !important;
+  margin-bottom: 15px !important;
+}
+
+/* Sidebar Labels */
+.sidebar-label {
+  background: transparent !important;
+  color: var(--halloween-accent) !important;
+  font-weight: 700 !important;
+  font-size: 16px !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8) !important;
+  margin-bottom: 12px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* List Links and Group By Elements */
+.list-link, .group-by-field {
+  background: rgba(26, 13, 26, 0.8) !important;
+  border-radius: 8px !important;
+  margin-bottom: 8px !important;
+  padding: 5px !important;
+}
+
+.list-sidebar-button, .btn.list-sidebar-button {
+  background: rgba(15, 6, 23, 0.9) !important;
+  color: var(--halloween-ghost) !important;
+  font-weight: 500 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+  border-radius: 6px !important;
+  transition: all 0.3s ease !important;
+}
+
+.list-sidebar-button:hover, .btn.list-sidebar-button:hover {
+  background: rgba(255, 107, 53, 0.2) !important;
+  color: var(--halloween-accent) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Group By Dropdown */
+.group-by-dropdown, .group-by-dropdown.dropdown-menu {
+  background: var(--halloween-gradient-card) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 25px rgba(139, 75, 156, 0.3) !important;
+}
+
+.group-by-dropdown .dropdown-item {
+  color: var(--halloween-ghost) !important;
+  background: transparent !important;
+}
+
+.group-by-dropdown .dropdown-item:hover {
+  background: rgba(255, 107, 53, 0.2) !important;
+  color: var(--halloween-accent) !important;
+}
+
+/* Sidebar Form Controls */
+.sidebar-section .frappe-control,
+.sidebar-section .form-group {
+  background: transparent !important;
+  margin-bottom: 10px !important;
+}
+
+.sidebar-section .form-control,
+.sidebar-section .input-with-feedback {
+  background: rgba(15, 6, 23, 0.9) !important;
+  color: var(--halloween-ghost) !important;
+  border: 1px solid var(--halloween-secondary) !important;
+  border-radius: 6px !important;
+  padding: 8px 12px !important;
+}
+
+.sidebar-section .form-control:focus,
+.sidebar-section .input-with-feedback:focus {
+  background: rgba(15, 6, 23, 0.95) !important;
+  border-color: var(--halloween-primary) !important;
+  box-shadow: 0 0 0 0.2rem rgba(255, 107, 53, 0.25) !important;
+}
+
+.sidebar-section .form-control::placeholder,
+.sidebar-section .input-with-feedback::placeholder {
+  color: rgba(248, 248, 255, 0.6) !important;
+}
+
+/* Control Labels in Sidebar */
+.sidebar-section .control-label,
+.sidebar-section label {
+  color: var(--halloween-accent) !important;
+  font-weight: 600 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Control Value and Like Disabled Input */
+.control-value, .like-disabled-input {
+  background: rgba(15, 6, 23, 0.9) !important;
+  color: var(--halloween-ghost) !important;
+  border: 1px solid var(--halloween-secondary) !important;
+  border-radius: 6px !important;
+  padding: 8px 12px !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Comment Box */
+.comment-box, .comments-section, .comment-input {
+  background: rgba(15, 6, 23, 0.9) !important;
+  color: var(--halloween-ghost) !important;
+  border: 1px solid var(--halloween-secondary) !important;
+  border-radius: 8px !important;
+  padding: 10px !important;
+}
+
+.comment-box .form-control,
+.comments-section .form-control,
+.comment-input .form-control {
+  background: rgba(15, 6, 23, 0.95) !important;
+  color: var(--halloween-ghost) !important;
+  border: 1px solid var(--halloween-secondary) !important;
+}
+
+/* Child Table Comments */
+.frappe-control .comment-box,
+.grid-row .comment-box,
+.child-table .comment-box {
+  background: rgba(15, 6, 23, 0.9) !important;
+  border-radius: 6px !important;
+  margin: 5px 0 !important;
+}
+
+/* Checkbox Styling in Sidebar */
+.sidebar-section .checkbox {
+  background: transparent !important;
+}
+
+.sidebar-section .checkbox input[type="checkbox"] {
+  background: rgba(15, 6, 23, 0.9) !important;
+  border: 1px solid var(--halloween-secondary) !important;
+  border-radius: 4px !important;
+}
+
+.sidebar-section .label-area {
+  color: var(--halloween-ghost) !important;
+  font-weight: 500 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Input Area */
+.input-area {
+  background: transparent !important;
+}
+
+.control-input-wrapper, .control-input {
+  background: transparent !important;
+}
+
+/* Help Text */
+.sidebar-section .help-box {
+  color: rgba(248, 248, 255, 0.7) !important;
+  font-size: 11px !important;
+}
+
+/* Tab Navigation */
+.nav-tabs .nav-link {
+  background: rgba(26, 13, 26, 0.8) !important;
+  color: var(--halloween-ghost) !important;
+  font-weight: 600 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+  border-radius: 8px 8px 0 0 !important;
+  margin-right: 2px !important;
+}
+
+.nav-tabs .nav-link.active {
+  background: var(--halloween-primary) !important;
+  color: var(--halloween-ghost) !important;
+  font-weight: 700 !important;
+}
+
+.nav-tabs .nav-link:hover {
+  background: rgba(255, 107, 53, 0.3) !important;
+}
+
+/* Page Actions */
+.page-actions {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.standard-actions {
+  background: transparent !important;
+}
+
+.page-icon-group {
+  background: transparent !important;
+}
+
+/* Custom Actions and Button Groups */
+.custom-actions, .custom-btn-group {
+  background: transparent !important;
+}
+
+.custom-btn-group .btn,
+.menu-btn-group .btn,
+.actions-btn-group .btn {
+  background: rgba(15, 6, 23, 0.9) !important;
+  color: var(--halloween-ghost) !important;
+  font-weight: 500 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+  border-radius: 8px !important;
+  transition: all 0.3s ease !important;
+  margin-left: 5px !important;
+}
+
+.custom-btn-group .btn:hover,
+.menu-btn-group .btn:hover,
+.actions-btn-group .btn:hover {
+  background: rgba(255, 107, 53, 0.3) !important;
+  color: var(--halloween-accent) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3) !important;
+}
+
+/* Icon Buttons */
+.icon-btn, .btn.icon-btn {
+  background: rgba(15, 6, 23, 0.9) !important;
+  color: var(--halloween-ghost) !important;
+  border-radius: 8px !important;
+  padding: 8px 12px !important;
+  transition: all 0.3s ease !important;
+  margin-left: 5px !important;
+}
+
+.icon-btn:hover, .btn.icon-btn:hover {
+  background: rgba(255, 107, 53, 0.3) !important;
+  color: var(--halloween-accent) !important;
+  transform: scale(1.1) !important;
+}
+
+/* Primary Action Button */
+.primary-action, .btn.primary-action {
+  background: linear-gradient(45deg, var(--halloween-primary), var(--halloween-secondary)) !important;
+  color: var(--halloween-ghost) !important;
+  font-weight: 600 !important;
+  border-radius: 25px !important;
+  padding: 8px 20px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3) !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+}
+
+.primary-action:hover, .btn.primary-action:hover {
+  transform: translateY(-3px) scale(1.05) !important;
+  box-shadow: 0 8px 25px rgba(255, 107, 53, 0.5) !important;
+  text-shadow: 0 0 10px var(--halloween-ghost) !important;
+}
+
+/* Toolbar and Action Buttons */
+.toolbar {
+  background: rgba(26, 13, 26, 0.8) !important;
+  border-radius: 10px !important;
+  padding: 10px !important;
+  margin-bottom: 15px !important;
+}
+
+.page-actions .btn, .toolbar .btn {
+  margin-right: 8px !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* List Activity and Metadata */
+.list-row-activity {
+  background: transparent !important;
+  color: var(--halloween-ghost) !important;
+}
+
+.frappe-timestamp, .mini {
+  color: rgba(248, 248, 255, 0.7) !important;
+  font-size: 12px !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6) !important;
+}
+
+.comment-count {
+  color: rgba(248, 248, 255, 0.6) !important;
+  font-size: 11px !important;
+}
+
+/* List Assignments and Avatars */
+.list-assignments, .avatar {
+  background: transparent !important;
+}
+
+.avatar-empty {
+  background: var(--halloween-secondary) !important;
+  border-radius: 50% !important;
+}
+
+/* Like Actions */
+.list-row-like, .like-action {
+  background: transparent !important;
+}
+
+.like-action svg, .list-row-like svg {
+  fill: var(--halloween-secondary) !important;
+  color: var(--halloween-secondary) !important;
+}
+
+.like-action:hover svg, .list-row-like:hover svg {
+  fill: var(--halloween-primary) !important;
+  color: var(--halloween-primary) !important;
+}
+
+/* Tags */
+.tags-empty {
+  color: rgba(248, 248, 255, 0.5) !important;
+  font-style: italic !important;
+}
+
+/* List Paging */
+.list-paging-area {
+  background: rgba(26, 13, 26, 0.6) !important;
+  border-radius: 8px !important;
+  padding: 10px !important;
+  margin-top: 15px !important;
+}
+
+.btn-paging {
+  background: rgba(15, 6, 23, 0.9) !important;
+  color: var(--halloween-ghost) !important;
+  margin-right: 5px !important;
+}
+
+.btn-paging.btn-info {
+  background: var(--halloween-primary) !important;
+  color: var(--halloween-ghost) !important;
+  font-weight: 600 !important;
+}
+
+.btn-more {
+  background: rgba(15, 6, 23, 0.9) !important;
+  color: var(--halloween-ghost) !important;
+}
+
+.btn-more:hover, .btn-paging:hover {
+  background: rgba(255, 107, 53, 0.3) !important;
+  color: var(--halloween-accent) !important;
+}
+
+/* No Result State */
+.no-result, .msg-box {
+  background: transparent !important;
+  color: var(--halloween-ghost) !important;
+  text-align: center !important;
+}
+
+.null-state {
+  filter: brightness(0.7) sepia(1) hue-rotate(25deg) !important;
+}
+
+.btn-new-doc {
+  background: linear-gradient(45deg, var(--halloween-primary), var(--halloween-secondary)) !important;
+  color: var(--halloween-ghost) !important;
+  font-weight: 600 !important;
+  border-radius: 25px !important;
+}
+
+/* Status Indicators */
+.indicator, .status-indicator {
+  border-radius: 50px !important;
+  padding: 4px 12px !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+}
+
+.indicator.green, .indicator-pill.green {
+  background: linear-gradient(45deg, #28a745, #20c997) !important;
+  color: white !important;
+}
+
+.indicator.red, .indicator-pill.red {
+  background: linear-gradient(45deg, var(--halloween-blood), #dc3545) !important;
+  color: white !important;
+}
+
+.indicator.orange, .indicator-pill.orange {
+  background: linear-gradient(45deg, var(--halloween-primary), var(--halloween-accent)) !important;
+  color: white !important;
+}
+
+.indicator.blue, .indicator-pill.blue {
+  background: linear-gradient(45deg, var(--halloween-secondary), #007bff) !important;
+  color: white !important;
+}
+
+/* Filter and Search */
+.filter-box, .search-bar {
+  background: rgba(26, 13, 26, 0.8) !important;
+  border-radius: 10px !important;
+  padding: 15px !important;
+  margin-bottom: 15px !important;
+}
+
+.filter-box .form-control, .search-bar .form-control {
+  background: rgba(15, 6, 23, 0.9) !important;
+  color: var(--halloween-ghost) !important;
+}
+
+/* Page Form and Filter Sections - Fix White Backgrounds */
+.page-form, .page-form.flex {
+  background: var(--halloween-gradient-card) !important;
+  border-radius: 10px !important;
+  padding: 15px !important;
+  margin-bottom: 15px !important;
+  color: var(--halloween-ghost) !important;
+}
+
+.standard-filter-section, .standard-filter-section.flex {
+  background: rgba(26, 13, 26, 0.8) !important;
+  border-radius: 8px !important;
+  padding: 10px !important;
+  margin-bottom: 10px !important;
+}
+
+.filter-section, .filter-section.flex {
+  background: rgba(26, 13, 26, 0.8) !important;
+  border-radius: 8px !important;
+  padding: 10px !important;
+  margin-bottom: 10px !important;
+}
+
+/* Form Groups and Controls */
+.form-group, .frappe-control {
+  background: transparent !important;
+  color: var(--halloween-ghost) !important;
+}
+
+.form-group .form-control,
+.frappe-control .form-control,
+.form-group .input-with-feedback,
+.frappe-control .input-with-feedback {
+  background: rgba(15, 6, 23, 0.9) !important;
+  color: var(--halloween-ghost) !important;
+  border-radius: 6px !important;
+}
+
+/* Select Dropdowns */
+.form-control select,
+.input-with-feedback select {
+  background: rgba(15, 6, 23, 0.9) !important;
+  color: var(--halloween-ghost) !important;
+}
+
+/* Select Icon Container */
+.select-icon {
+  background: transparent !important;
+}
+
+/* Awesomplete (Autocomplete) */
+.awesomplete {
+  background: transparent !important;
+}
+
+.awesomplete input {
+  background: rgba(15, 6, 23, 0.9) !important;
+  color: var(--halloween-ghost) !important;
+}
+
+.awesomplete ul {
+  background: var(--halloween-gradient-card) !important;
+  border-radius: 8px !important;
+}
+
+/* Additional White Background Fixes */
+.btn-default, .btn.btn-default {
+  background: rgba(26, 13, 26, 0.8) !important;
+  color: var(--halloween-ghost) !important;
+  font-weight: 500 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-default:hover, .btn.btn-default:hover {
+  background: rgba(255, 107, 53, 0.2) !important;
+  color: var(--halloween-accent) !important;
+}
+
+/* Filter Button */
+.filter-button, .btn.filter-button {
+  background: rgba(15, 6, 23, 0.9) !important;
+  color: var(--halloween-ghost) !important;
+}
+
+.filter-button:hover, .btn.filter-button:hover {
+  background: rgba(255, 107, 53, 0.3) !important;
+  color: var(--halloween-accent) !important;
+}
+
+/* Sort Selector */
+.sort-selector-button, .btn-order {
+  background: rgba(15, 6, 23, 0.9) !important;
+  color: var(--halloween-ghost) !important;
+}
+
+.sort-selector-button:hover, .btn-order:hover {
+  background: rgba(255, 107, 53, 0.3) !important;
+  color: var(--halloween-accent) !important;
+}
+
+/* Button Group */
+.btn-group {
+  background: transparent !important;
+}
+
+.btn-group .btn {
+  background: rgba(15, 6, 23, 0.9) !important;
+  color: var(--halloween-ghost) !important;
+}
+
+.btn-group .btn:hover {
+  background: rgba(255, 107, 53, 0.3) !important;
+  color: var(--halloween-accent) !important;
+}
+
+/* Link Field UI Front */
+.link-field, .ui-front {
+  background: transparent !important;
+}
+
+/* Placeholder styling */
+.placeholder {
+  color: rgba(248, 248, 255, 0.6) !important;
+  background: transparent !important;
+}
+
+/* Form Dashboard and Connections */
+.form-dashboard-section, .form-links {
+  background: var(--halloween-gradient-card) !important;
+  border-radius: 10px !important;
+  padding: 15px !important;
+  margin-bottom: 15px !important;
+  color: var(--halloween-ghost) !important;
+}
+
+.section-head {
+  background: rgba(15, 6, 23, 0.8) !important;
+  color: var(--halloween-accent) !important;
+  font-weight: 600 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+  padding: 10px 15px !important;
+  border-radius: 8px !important;
+  margin-bottom: 10px !important;
+}
+
+.section-body {
+  background: transparent !important;
+  color: var(--halloween-ghost) !important;
+}
+
+.transactions, .form-documents {
+  background: transparent !important;
+}
+
+/* Document Links */
+.document-link {
+  background: rgba(26, 13, 26, 0.8) !important;
+  border-radius: 8px !important;
+  padding: 10px !important;
+  margin-bottom: 8px !important;
+  transition: all 0.3s ease !important;
+}
+
+.document-link:hover {
+  background: rgba(255, 107, 53, 0.2) !important;
+  transform: translateY(-2px) !important;
+}
+
+.document-link-badge {
+  background: transparent !important;
+  color: var(--halloween-ghost) !important;
+}
+
+.badge-link {
+  color: var(--halloween-primary) !important;
+  font-weight: 500 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+  text-decoration: none !important;
+}
+
+.badge-link:hover {
+  color: var(--halloween-accent) !important;
+}
+
+.count {
+  background: var(--halloween-primary) !important;
+  color: var(--halloween-ghost) !important;
+  font-weight: 600 !important;
+  border-radius: 50px !important;
+  padding: 2px 8px !important;
+  margin-right: 8px !important;
+}
+
+.form-link-title {
+  background: transparent !important;
+  color: var(--halloween-accent) !important;
+  font-weight: 600 !important;
+  margin-bottom: 10px !important;
+}
+
+/* Additional UI Elements */
+.btn-xs, .btn.btn-xs {
+  background: rgba(15, 6, 23, 0.9) !important;
+  color: var(--halloween-ghost) !important;
+  font-weight: 500 !important;
+  border-radius: 6px !important;
+}
+
+.btn-xs:hover, .btn.btn-xs:hover {
+  background: rgba(255, 107, 53, 0.3) !important;
+  color: var(--halloween-accent) !important;
+}
+
+.icon-btn {
+  background: rgba(15, 6, 23, 0.9) !important;
+  transition: all 0.3s ease !important;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 107, 53, 0.3) !important;
+  transform: scale(1.1) !important;
+}
+
+/* Open Notification */
+.open-notification {
+  background: transparent !important;
+}
+
+/* Collapse Indicator */
+.collapse-indicator {
+  background: transparent !important;
+}
+
+/* General Container Fixes */
+.container, .container-fluid {
+  background: transparent !important;
+}
+
+.row.no-gutters {
+  background: transparent !important;
+}
+
+/* Column Styling Improvements */
+.col, .col-md-4, .col-sm-6, .col-xs-8, .col-xs-12 {
+  background: transparent !important;
+}
+
+/* Enhanced Column Shadows and Styling */
+.page-head .col {
+  padding: 10px !important;
+  border-radius: 8px !important;
+  transition: all 0.3s ease !important;
+}
+
+.page-head .col:hover {
+  background: rgba(255, 107, 53, 0.05) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.1) !important;
+}
+
+/* Flex Utilities */
+.flex {
+  display: flex !important;
+}
+
+.align-center {
+  align-items: center !important;
+}
+
+.justify-between {
+  justify-content: space-between !important;
+}
+
+.justify-content-end {
+  justify-content: flex-end !important;
+}
+
+/* Fill Width */
+.fill-width {
+  flex: 1 !important;
+}
+
+/* Button Group Labels */
+.custom-btn-group-label,
+.menu-btn-group-label,
+.actions-btn-group-label {
+  color: var(--halloween-ghost) !important;
+  font-weight: 500 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Alt Underline for Keyboard Shortcuts */
+.alt-underline {
+  text-decoration: underline !important;
+  text-decoration-color: var(--halloween-primary) !important;
+}
+
+/* Any remaining white backgrounds */
+div[style*="background: white"], 
+div[style*="background-color: white"],
+div[style*="background:#fff"],
+div[style*="background-color:#fff"] {
+  background: var(--halloween-gradient-card) !important;
+}
+
+/* Comprehensive SVG Icon Fix */
+svg, svg.icon, .icon svg, use {
+  fill: var(--halloween-primary) !important;
+  color: var(--halloween-primary) !important;
+  stroke: var(--halloween-primary) !important;
+}
+
+/* All sidebar and navigation SVG icons */
+.desk-sidebar svg, 
+.desk-sidebar svg.icon, 
+.desk-sidebar .icon svg,
+.sidebar-section svg,
+.sidebar-section svg.icon,
+.sidebar-section .icon svg,
+.standard-sidebar-item svg,
+.standard-sidebar-item svg.icon,
+.navbar svg,
+.navbar svg.icon,
+.page-head svg,
+.page-head svg.icon,
+.page-actions svg,
+.page-actions svg.icon,
+.btn svg,
+.btn svg.icon {
+  fill: var(--halloween-primary) !important;
+  color: var(--halloween-primary) !important;
+  stroke: var(--halloween-primary) !important;
+  filter: drop-shadow(0 0 3px var(--halloween-primary)) !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+
+/* Hover states for SVG icons */
+.desk-sidebar .sidebar-item:hover svg, 
+.desk-sidebar .sidebar-item:hover svg.icon,
+.sidebar-section .sidebar-item:hover svg,
+.sidebar-section .sidebar-item:hover svg.icon,
+.standard-sidebar-item:hover svg,
+.standard-sidebar-item:hover svg.icon,
+.btn:hover svg,
+.btn:hover svg.icon,
+.icon-btn:hover svg,
+.icon-btn:hover svg.icon,
+.page-head .btn:hover svg,
+.page-actions .btn:hover svg {
+  fill: var(--halloween-accent) !important;
+  color: var(--halloween-accent) !important;
+  stroke: var(--halloween-accent) !important;
+  filter: drop-shadow(0 0 6px var(--halloween-accent)) !important;
+}
+
+/* Fix for use elements inside SVG */
+svg use, .icon use {
+  fill: inherit !important;
+  color: inherit !important;
+  stroke: inherit !important;
+}
+
+/* Login Page Styling */
+.login-content, .page-card {
+  background: var(--halloween-gradient-card) !important;
+  border-radius: 15px !important;
+  box-shadow: 0 15px 35px rgba(139, 75, 156, 0.4) !important;
+  color: var(--halloween-ghost) !important;
+  max-width: 400px !important;
+  margin: 0 auto !important;
+}
+
+.page-card-head {
+  background: rgba(15, 6, 23, 0.8) !important;
+  border-radius: 15px 15px 0 0 !important;
+  padding: 25px !important;
+  text-align: center !important;
+}
+
+.page-card-head h4 {
+  color: var(--halloween-accent) !important;
+  font-weight: 700 !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8) !important;
+  margin-top: 15px !important;
+}
+
+.app-logo {
+  border-radius: 10px !important;
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3) !important;
+}
+
+.page-card-body {
+  background: transparent !important;
+  padding: 25px !important;
+  color: var(--halloween-ghost) !important;
+}
+
+.form-signin, .form-login {
+  background: transparent !important;
+}
+
+/* Login Form Fields */
+.email-field, .password-field {
+  background: transparent !important;
+  position: relative !important;
+}
+
+.login-content .form-control,
+.page-card .form-control {
+  background: rgba(15, 6, 23, 0.9) !important;
+  color: var(--halloween-ghost) !important;
+  border: 1px solid var(--halloween-secondary) !important;
+  border-radius: 8px !important;
+  padding: 12px 45px 12px 15px !important;
+  font-size: 14px !important;
+  transition: all 0.3s ease !important;
+}
+
+.login-content .form-control:focus,
+.page-card .form-control:focus {
+  background: rgba(15, 6, 23, 0.95) !important;
+  border-color: var(--halloween-primary) !important;
+  box-shadow: 0 0 0 0.2rem rgba(255, 107, 53, 0.25) !important;
+  color: var(--halloween-ghost) !important;
+}
+
+.login-content .form-control::placeholder,
+.page-card .form-control::placeholder {
+  color: rgba(248, 248, 255, 0.6) !important;
+}
+
+/* Field Icons */
+.field-icon, .email-icon, .password-icon {
+  position: absolute !important;
+  right: 15px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 10 !important;
+}
+
+.field-icon svg, .email-icon, .password-icon {
+  fill: var(--halloween-primary) !important;
+  stroke: var(--halloween-primary) !important;
+  filter: drop-shadow(0 0 3px var(--halloween-primary)) !important;
+}
+
+/* Toggle Password */
+.toggle-password {
+  position: absolute !important;
+  right: 45px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  color: var(--halloween-primary) !important;
+  font-size: 12px !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  z-index: 11 !important;
+}
+
+.toggle-password:hover {
+  color: var(--halloween-accent) !important;
+}
+
+/* Forgot Password */
+.forgot-password-message {
+  text-align: center !important;
+  margin-top: 15px !important;
+}
+
+.forgot-password-message a {
+  color: var(--halloween-primary) !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+}
+
+.forgot-password-message a:hover {
+  color: var(--halloween-accent) !important;
+  text-shadow: 0 0 8px var(--halloween-accent) !important;
+}
+
+/* Page Card Actions */
+.page-card-actions {
+  background: transparent !important;
+  padding: 0 25px 25px 25px !important;
+}
+
+.login-content .btn-login,
+.page-card .btn-login,
+.login-content .btn-primary,
+.page-card .btn-primary {
+  background: linear-gradient(45deg, var(--halloween-primary), var(--halloween-secondary)) !important;
+  border: none !important;
+  color: var(--halloween-ghost) !important;
+  border-radius: 25px !important;
+  padding: 12px 20px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4) !important;
+  width: 100% !important;
+}
+
+.login-content .btn-login:hover,
+.page-card .btn-login:hover,
+.login-content .btn-primary:hover,
+.page-card .btn-primary:hover {
+  transform: translateY(-3px) scale(1.02) !important;
+  box-shadow: 0 10px 30px rgba(255, 107, 53, 0.6) !important;
+  text-shadow: 0 0 10px var(--halloween-ghost) !important;
+}
+
+/* Form Labels */
+.login-content .form-label,
+.page-card .form-label {
+  color: var(--halloween-accent) !important;
+  font-weight: 600 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Login Page Background Override */
+.login-content,
+.page-card,
+.login-content *,
+.page-card * {
+  background-color: transparent !important;
+}
+
+.login-content {
+  background: var(--halloween-gradient-card) !important;
+}
+
+/* List Tags and Stats */
+.list-tags, .list-stats {
+  background: transparent !important;
+}
+
+.list-stats-dropdown {
+  background: var(--halloween-gradient-card) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 25px rgba(139, 75, 156, 0.4) !important;
+  border: 1px solid var(--halloween-secondary) !important;
+}
+
+.dropdown-search {
+  background: rgba(15, 6, 23, 0.8) !important;
+  padding: 10px !important;
+  border-radius: 8px 8px 0 0 !important;
+  margin-bottom: 5px !important;
+}
+
+.dropdown-search .form-control {
+  background: rgba(15, 6, 23, 0.9) !important;
+  color: var(--halloween-ghost) !important;
+  border: 1px solid var(--halloween-secondary) !important;
+}
+
+.stat-result {
+  background: transparent !important;
+}
+
+.stat-link, .stat-link.dropdown-item {
+  color: var(--halloween-ghost) !important;
+  background: transparent !important;
+  padding: 8px 15px !important;
+  border-radius: 6px !important;
+  transition: all 0.3s ease !important;
+  display: flex !important;
+  justify-content: space-between !important;
+}
+
+.stat-link:hover {
+  background: rgba(255, 107, 53, 0.2) !important;
+  color: var(--halloween-accent) !important;
+  text-decoration: none !important;
+}
+
+.stat-label {
+  color: var(--halloween-ghost) !important;
+  font-weight: 500 !important;
+}
+
+/* Sidebar Actions */
+.sidebar-action {
+  background: transparent !important;
+  margin-top: 10px !important;
+}
+
+.sidebar-action a {
+  color: var(--halloween-primary) !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+  padding: 6px 12px !important;
+  border-radius: 6px !important;
+  background: rgba(15, 6, 23, 0.6) !important;
+  display: inline-block !important;
+  transition: all 0.3s ease !important;
+}
+
+.sidebar-action a:hover {
+  color: var(--halloween-accent) !important;
+  background: rgba(255, 107, 53, 0.2) !important;
+  text-shadow: 0 0 8px var(--halloween-accent) !important;
+}
+
+.add-group-by, .list-tag-preview, .saved-filters-preview {
+  color: var(--halloween-primary) !important;
+  font-weight: 500 !important;
+}
+
+/* Current View */
+.current-view {
+  background: transparent !important;
+}
+
+.selected-view {
+  color: var(--halloween-ghost) !important;
+  font-weight: 500 !important;
+}
+
+/* Views Dropdown */
+.views-dropdown {
+  background: var(--halloween-gradient-card) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 25px rgba(139, 75, 156, 0.4) !important;
+}
+
+/* List Filters */
+.list-filters {
+  background: transparent !important;
+}
+
+.saved-filters {
+  background: rgba(15, 6, 23, 0.6) !important;
+  border-radius: 8px !important;
+  padding: 10px !important;
+  margin-top: 10px !important;
+}
+
+/* List Group By */
+.list-group-by {
+  background: transparent !important;
+}
+
+.list-group-by-fields {
+  background: transparent !important;
+}
+
+.add-list-group-by {
+  background: transparent !important;
+  margin-top: 10px !important;
+}
+
+/* Divider */
+.divider {
+  border-top: 1px solid var(--halloween-secondary) !important;
+  margin: 10px 0 !important;
+  background: transparent !important;
+}
+
+/* User Actions */
+.user-actions {
+  background: transparent !important;
+}
+
+/* Current Page/Module Indicators - Generic */
+.sidebar-item[data-route]:hover,
+.sidebar-item[href]:hover,
+.desk-sidebar a:hover {
+  background: rgba(255, 107, 53, 0.2) !important;
+  color: var(--halloween-accent) !important;
+  text-decoration: none !important;
+}
+
+/* Generic Navigation State Management */
+.nav-link.active,
+.nav-item.active .nav-link,
+.breadcrumb .active,
+[aria-current="true"],
+[aria-selected="true"] {
+  background: var(--halloween-primary) !important;
+  color: var(--halloween-ghost) !important;
+  font-weight: 600 !important;
+}
+
+/* Reset any module-specific overrides */
+.module-icon,
+.module-name,
+.app-icon,
+.workspace-sidebar-item {
+  background: transparent !important;
+}
+
+.workspace-sidebar-item.selected,
+.workspace-sidebar-item:hover {
+  background: rgba(255, 107, 53, 0.2) !important;
+  color: var(--halloween-accent) !important;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .list-sidebar.overlay-sidebar {
+    background: var(--halloween-gradient-card) !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    height: 100vh !important;
+    z-index: 1050 !important;
+    box-shadow: 8px 0 25px rgba(139, 75, 156, 0.5) !important;
+  }
+}
+
+/* Additional Page Header Elements */
+.sub-heading {
+  color: rgba(248, 248, 255, 0.8) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Indicator Pills */
+.indicator-pill {
+  background: var(--halloween-primary) !important;
+  color: var(--halloween-ghost) !important;
+  font-weight: 600 !important;
+  border-radius: 50px !important;
+  padding: 3px 10px !important;
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  margin-left: 10px !important;
+  box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3) !important;
+}
+
+/* More Button */
+.more-button {
+  background: rgba(15, 6, 23, 0.8) !important;
+  color: var(--halloween-ghost) !important;
+  border-radius: 6px !important;
+  padding: 5px !important;
+  transition: all 0.3s ease !important;
+}
+
+.more-button:hover {
+  background: rgba(255, 107, 53, 0.3) !important;
+  transform: scale(1.1) !important;
+}
+
+/* Ellipsis Text */
+.ellipsis {
+  color: var(--halloween-ghost) !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Workspace and Module Navigation - Universal */
+.workspace-sidebar,
+.desk-sidebar,
+.module-sidebar {
+  background: var(--halloween-gradient-card) !important;
+}
+
+.workspace-item,
+.module-item,
+.app-item {
+  color: var(--halloween-ghost) !important;
+  background: transparent !important;
+  transition: all 0.3s ease !important;
+}
+
+.workspace-item:hover,
+.module-item:hover,
+.app-item:hover {
+  background: rgba(255, 107, 53, 0.2) !important;
+  color: var(--halloween-accent) !important;
+}
+
+/* Workspace Page Content */
+.workspace-content,
+.module-content,
+.page-content {
+  background: transparent !important;
+  color: var(--halloween-ghost) !important;
+}
+
+/* Universal Link Styling */
+.workspace-link,
+.module-link,
+.shortcut-link {
+  color: var(--halloween-primary) !important;
+  text-decoration: none !important;
+  transition: all 0.3s ease !important;
+}
+
+.workspace-link:hover,
+.module-link:hover,
+.shortcut-link:hover {
+  color: var(--halloween-accent) !important;
+  text-shadow: 0 0 8px var(--halloween-accent) !important;
+}
+
+/* Module Cards and Shortcuts */
+.module-card,
+.shortcut-card,
+.workspace-card {
+  background: var(--halloween-gradient-card) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 25px rgba(139, 75, 156, 0.3) !important;
+  color: var(--halloween-ghost) !important;
+  transition: all 0.3s ease !important;
+}
+
+.module-card:hover,
+.shortcut-card:hover,
+.workspace-card:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 15px 35px rgba(255, 107, 53, 0.4) !important;
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .halloween-decoration {
+    display: none !important;
+  }
+}
