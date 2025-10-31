@@ -1,0 +1,18 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include frappe_halloween *.css
+recursive-include frappe_halloween *.csv
+recursive-include frappe_halloween *.html
+recursive-include frappe_halloween *.ico
+recursive-include frappe_halloween *.js
+recursive-include frappe_halloween *.json
+recursive-include frappe_halloween *.md
+recursive-include frappe_halloween *.png
+recursive-include frappe_halloween *.py
+recursive-include frappe_halloween *.svg
+recursive-include frappe_halloween *.txt
+recursive-exclude frappe_halloween *.pyc
