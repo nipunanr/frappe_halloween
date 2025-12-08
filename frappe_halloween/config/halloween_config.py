@@ -129,6 +129,7 @@ def add_halloween_notifications():
                             <li>🦇 Floating particles</li>
                         </ul>
                         <p><small>Happy Halloween from the MISL Team! 🧡</small></p>
+                        <p><em>⚡ New: Spooky lightning effects added! ⚡</em></p>
                     </div>
                 """,
                 "title": "Halloween Theme Activated",

@@ -39,6 +39,12 @@ class FrappeHalloweenTheme {
         // Add particle effects
         this.addParticleEffects();
         
+        // Start lightning effects
+        this.startLightningEffects();
+        
+        // Add special date effects
+        this.addSpecialDateEffects();
+        
         // Monitor for new content
         this.observeContentChanges();
     }
@@ -274,20 +280,52 @@ class FrappeHalloweenTheme {
     initSoundEffects() {
         // Initialize web audio context for sound effects (optional)
         try {
-            this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            // Create audio context but don't start it yet (browser policy)
+            this.audioContext = null;
+            this.audioInitialized = false;
+            
             this.sounds = {
-                hover: this.createTone(200, 0.1, 0.05),
-                click: this.createTone(300, 0.2, 0.1)
+                hover: () => this.createTone(200, 0.1, 0.08),
+                click: () => this.createTone(300, 0.2, 0.15),
+                thunder: () => this.createThunderSound()
             };
+            
+            // Initialize audio on first user interaction
+            this.initAudioOnInteraction();
+            
         } catch (e) {
             console.log('Audio not available');
         }
     }
 
+    initAudioOnInteraction() {
+        const initAudio = () => {
+            if (!this.audioInitialized) {
+                try {
+                    this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    this.audioInitialized = true;
+                    console.log('🎃 Halloween audio initialized! Thunder sounds enabled.');
+                    
+                    // Remove the event listeners after initialization
+                    document.removeEventListener('click', initAudio);
+                    document.removeEventListener('keydown', initAudio);
+                    document.removeEventListener('touchstart', initAudio);
+                } catch (e) {
+                    console.log('Could not initialize audio context');
+                }
+            }
+        };
+
+        // Listen for any user interaction to initialize audio
+        document.addEventListener('click', initAudio, { once: true });
+        document.addEventListener('keydown', initAudio, { once: true });
+        document.addEventListener('touchstart', initAudio, { once: true });
+    }
+
     createTone(frequency, duration, volume) {
-        return () => {
-            if (!this.audioContext) return;
-            
+        if (!this.audioContext || !this.audioInitialized) return;
+        
+        try {
             const oscillator = this.audioContext.createOscillator();
             const gainNode = this.audioContext.createGain();
             
@@ -303,11 +341,13 @@ class FrappeHalloweenTheme {
             
             oscillator.start(this.audioContext.currentTime);
             oscillator.stop(this.audioContext.currentTime + duration);
-        };
+        } catch (e) {
+            console.log('Tone creation error:', e);
+        }
     }
 
     playSound(soundName) {
-        if (this.sounds[soundName] && this.isEnabled) {
+        if (this.sounds[soundName] && this.isEnabled && this.audioInitialized) {
             this.sounds[soundName]();
         }
     }
@@ -362,43 +402,177 @@ class FrappeHalloweenTheme {
         // Add more intense effects for Halloween day
         document.body.style.filter = 'hue-rotate(10deg) saturate(1.2)';
         
-        // Add thunder effect occasionally
+        // Add lightning effect occasionally  
         setInterval(() => {
             if (Math.random() < 0.05) { // 5% chance every interval
-                this.createThunderEffect();
+                this.createLightningEffect();
             }
         }, 10000);
+        
+        // Add random lightning effects
+        this.startLightningEffects();
     }
 
-    createThunderEffect() {
+    startLightningEffects() {
+        // Create lightning overlay if it doesn't exist
+        if (!document.querySelector('.lightning-overlay')) {
+            const lightningOverlay = document.createElement('div');
+            lightningOverlay.className = 'lightning-overlay';
+            document.body.appendChild(lightningOverlay);
+        }
+        
+        // Start random lightning effects
+        const lightningInterval = () => {
+            // Random interval between 8-25 seconds
+            const nextStrike = Math.random() * 17000 + 8000;
+            
+            setTimeout(() => {
+                this.createLightningEffect();
+                lightningInterval(); // Schedule next strike
+            }, nextStrike);
+        };
+        
+        // Start the lightning cycle
+        lightningInterval();
+    }
+
+    createLightningEffect() {
+        const lightningOverlay = document.querySelector('.lightning-overlay');
+        if (!lightningOverlay) return;
+        
+        // Add lightning effects to different elements
+        const effectTypes = Math.floor(Math.random() * 3) + 1;
+        
+        // Always trigger the main overlay effect
+        lightningOverlay.classList.add('active');
+        
+        // Add body flicker effect
+        document.body.classList.add('lightning-active');
+        
+        // Randomly add card lightning effects
+        if (effectTypes >= 2) {
+            const cards = document.querySelectorAll('.layout-main-section, .frappe-card, .form-layout');
+            const randomCards = Array.from(cards).sort(() => 0.5 - Math.random()).slice(0, 3);
+            randomCards.forEach(card => {
+                card.classList.add('lightning-active');
+            });
+        }
+        
+        // Create subtle screen flash
+        if (effectTypes >= 3) {
+            this.createScreenFlash();
+        }
+        
+        // Remove all lightning classes after animation completes
+        setTimeout(() => {
+            lightningOverlay.classList.remove('active');
+            document.body.classList.remove('lightning-active');
+            
+            // Remove from all elements
+            document.querySelectorAll('.lightning-active').forEach(element => {
+                element.classList.remove('lightning-active');
+            });
+        }, 800);
+        
+        // Play thunder sound (if enabled)
+        this.playThunderSound();
+    }
+    
+    createScreenFlash() {
         const flash = document.createElement('div');
-        flash.style.position = 'fixed';
-        flash.style.top = '0';
-        flash.style.left = '0';
-        flash.style.width = '100%';
-        flash.style.height = '100%';
-        flash.style.backgroundColor = 'rgba(255, 255, 255, 0.8)';
-        flash.style.pointerEvents = 'none';
-        flash.style.zIndex = '9999';
-        flash.style.opacity = '0';
+        flash.style.cssText = `
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            background: rgba(255, 255, 255, 0.15) !important;
+            pointer-events: none !important;
+            z-index: 2 !important;
+            opacity: 0 !important;
+        `;
         
         document.body.appendChild(flash);
         
-        // Flash effect
+        // Quick flash animation
         flash.animate([
             { opacity: 0 },
-            { opacity: 0.8 },
+            { opacity: 1 },
             { opacity: 0 },
-            { opacity: 0.5 },
+            { opacity: 0.7 },
             { opacity: 0 }
         ], {
-            duration: 500,
+            duration: 300,
             easing: 'ease-in-out'
         }).onfinish = () => {
             if (flash.parentNode) {
                 flash.parentNode.removeChild(flash);
             }
         };
+    }
+    
+    createThunderSound() {
+        if (!this.audioContext || !this.audioInitialized || !this.isEnabled) return;
+        
+        try {
+            // Create multiple oscillators for richer thunder sound
+            const oscillators = [];
+            const gainNodes = [];
+            const filters = [];
+            
+            // Create 3 layers of thunder sound
+            for (let i = 0; i < 3; i++) {
+                const oscillator = this.audioContext.createOscillator();
+                const gainNode = this.audioContext.createGain();
+                const filter = this.audioContext.createBiquadFilter();
+                
+                oscillator.connect(filter);
+                filter.connect(gainNode);
+                gainNode.connect(this.audioContext.destination);
+                
+                // Different frequencies for each layer
+                const baseFreq = [40, 80, 120][i];
+                oscillator.frequency.setValueAtTime(baseFreq, this.audioContext.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(baseFreq * 0.5, this.audioContext.currentTime + 1.5);
+                oscillator.type = ['sawtooth', 'square', 'triangle'][i];
+                
+                // Filter settings
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(300 - (i * 50), this.audioContext.currentTime);
+                filter.Q.setValueAtTime(1, this.audioContext.currentTime);
+                
+                // Volume envelope with different intensities
+                const maxVolume = [0.15, 0.1, 0.08][i];
+                gainNode.gain.setValueAtTime(0, this.audioContext.currentTime);
+                gainNode.gain.linearRampToValueAtTime(maxVolume, this.audioContext.currentTime + 0.1);
+                gainNode.gain.exponentialRampToValueAtTime(maxVolume * 0.7, this.audioContext.currentTime + 0.3);
+                gainNode.gain.exponentialRampToValueAtTime(maxVolume * 0.3, this.audioContext.currentTime + 0.8);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, this.audioContext.currentTime + 1.5);
+                
+                oscillators.push(oscillator);
+                gainNodes.push(gainNode);
+                filters.push(filter);
+            }
+            
+            // Start all oscillators
+            const startTime = this.audioContext.currentTime;
+            const stopTime = startTime + 1.5;
+            
+            oscillators.forEach((osc, index) => {
+                // Slight delay for each layer
+                osc.start(startTime + (index * 0.05));
+                osc.stop(stopTime);
+            });
+            
+            console.log('⚡ Thunder sound played!');
+            
+        } catch (e) {
+            console.log('Thunder sound error:', e);
+        }
+    }
+
+    playThunderSound() {
+        this.createThunderSound();
     }
 
     // Public methods for controlling the theme
@@ -445,6 +619,23 @@ let halloweenTheme;
         console.log('- FrappeHalloweenTheme.disable() - Disable Halloween theme');
         console.log('- FrappeHalloweenTheme.enable() - Enable Halloween theme');
         console.log('- FrappeHalloweenTheme.toggle() - Toggle Halloween theme');
+        console.log('- FrappeHalloweenTheme.testThunder() - Test thunder sound');
+        console.log('- FrappeHalloweenTheme.createLightningEffect() - Test lightning effect');
+        
+        // Add test methods
+        halloweenTheme.testThunder = function() {
+            console.log('🌩️ Testing thunder sound...');
+            if (!this.audioInitialized) {
+                console.log('⚠️ Audio not initialized. Click anywhere on the page first!');
+                return;
+            }
+            this.createThunderSound();
+        };
+        
+        halloweenTheme.testLightning = function() {
+            console.log('⚡ Testing lightning effect...');
+            this.createLightningEffect();
+        };
     }
 })();
 

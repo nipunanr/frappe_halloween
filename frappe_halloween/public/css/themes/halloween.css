@@ -66,6 +66,7 @@ body::before {
 .navbar, .navbar-light {
   background: var(--halloween-gradient-card) !important;
   box-shadow: 0 4px 20px rgba(255, 107, 53, 0.3) !important;
+  z-index: 1030 !important;
 }
 
 .navbar-brand, .navbar-nav .nav-link {
@@ -657,22 +658,161 @@ table td input:focus, table td textarea:focus, table td select:focus {
   background: linear-gradient(45deg, var(--halloween-secondary), var(--halloween-primary)) !important;
 }
 
-/* Modals */
+/* Modals and Dialogs */
+.modal, .modal-dialog {
+  z-index: 1060 !important;
+}
+
+.modal-backdrop {
+  z-index: 1055 !important;
+  background-color: rgba(0, 0, 0, 0.7) !important;
+}
+
 .modal-content {
   background: var(--halloween-gradient-card) !important;
   border-radius: 15px !important;
   color: var(--halloween-ghost) !important;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8) !important;
+  z-index: 1065 !important;
+  position: relative !important;
 }
 
 .modal-header {
   background: var(--halloween-gradient-card) !important;
   border-radius: 13px 13px 0 0 !important;
+  z-index: 1066 !important;
 }
 
 .modal-title {
   color: var(--halloween-ghost) !important;
   font-weight: 600 !important;
+}
+
+.modal-body {
+  background: rgba(15, 6, 23, 0.4) !important;
+  color: var(--halloween-ghost) !important;
+  z-index: 1066 !important;
+}
+
+.modal-footer {
+  background: var(--halloween-gradient-card) !important;
+  border-radius: 0 0 13px 13px !important;
+  z-index: 1066 !important;
+}
+
+/* Frappe Dialogs */
+.modal.frappe-dialog, .msgprint {
+  z-index: 1070 !important;
+}
+
+.modal.frappe-dialog .modal-dialog {
+  z-index: 1071 !important;
+}
+
+.modal.frappe-dialog .modal-content {
+  z-index: 1072 !important;
+}
+
+/* Child Table Dialog Fix */
+.grid-form-dialog, .grid-form-modal {
+  z-index: 1080 !important;
+}
+
+.grid-form-dialog .modal-dialog {
+  z-index: 1081 !important;
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+}
+
+.grid-form-dialog .modal-content {
+  z-index: 1082 !important;
+  position: relative !important;
+  background: var(--halloween-gradient-card) !important;
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+}
+
+/* Form Dialog Specific Fixes */
+.form-dialog .modal {
+  z-index: 1090 !important;
+}
+
+.form-dialog .modal-dialog {
+  z-index: 1091 !important;
+  margin: 30px auto !important;
+  max-width: 90vw !important;
+}
+
+.form-dialog .modal-content {
+  z-index: 1092 !important;
+}
+
+/* Row Edit Dialog */
+.btn-open-row, .grid-row-open {
+  z-index: auto !important;
+}
+
+.form-in-dialog {
+  z-index: 1095 !important;
+}
+
+.form-in-dialog .frappe-control {
+  z-index: auto !important;
+}
+
+/* Additional Dialog Fixes */
+.msgprint, .frappe-msgprint {
+  z-index: 1100 !important;
+}
+
+/* Ensure dialogs are not affected by transforms */
+.modal-dialog {
+  transform: none !important;
+}
+
+.modal.show .modal-dialog {
+  transform: translate(0, 0) !important;
+}
+
+/* Fix for grid row dialogs specifically */
+.grid-row .btn-open-row {
+  position: relative !important;
+  z-index: auto !important;
+}
+
+/* Ensure modal shows on top of all Halloween elements */
+.modal.show {
+  z-index: 1070 !important;
+}
+
+.modal.show .modal-backdrop {
+  z-index: 1060 !important;
+}
+
+/* Fix any overflow issues that might hide dialogs */
+.layout-main-section, .frappe-card, .form-layout {
+  overflow: visible !important;
+}
+
+/* Ensure dialogs don't get hidden behind fixed elements */
+.modal, .modal-dialog, .modal-content {
+  position: fixed !important;
+}
+
+.modal-dialog {
+  margin: 30px auto !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+}
+
+/* Prevent decorative elements from interfering */
+.halloween-decoration {
+  pointer-events: none !important;
+  z-index: 999 !important;
 }
 
 /* Text Colors */
@@ -890,6 +1030,226 @@ kbd {
   }
   100% {
     transform: scale(1);
+  }
+}
+
+/* Lightning Effect Animations */
+@keyframes lightningStrike {
+  0% { 
+    opacity: 0;
+    background: transparent;
+  }
+  2% { 
+    opacity: 1;
+    background: radial-gradient(ellipse at center, 
+      rgba(255, 255, 255, 0.3) 0%, 
+      rgba(200, 200, 255, 0.2) 30%, 
+      transparent 60%);
+  }
+  4% { 
+    opacity: 0;
+    background: transparent;
+  }
+  6% { 
+    opacity: 0.8;
+    background: radial-gradient(ellipse at center, 
+      rgba(255, 255, 255, 0.4) 0%, 
+      rgba(180, 180, 255, 0.25) 40%, 
+      transparent 70%);
+  }
+  8% { 
+    opacity: 0;
+    background: transparent;
+  }
+  100% { 
+    opacity: 0;
+    background: transparent;
+  }
+}
+
+@keyframes lightningFlicker {
+  0% { 
+    box-shadow: none;
+    filter: brightness(1);
+  }
+  2% { 
+    box-shadow: 
+      0 0 20px rgba(255, 255, 255, 0.4),
+      inset 0 0 20px rgba(200, 200, 255, 0.2);
+    filter: brightness(1.3);
+  }
+  4% { 
+    box-shadow: none;
+    filter: brightness(1);
+  }
+  6% { 
+    box-shadow: 
+      0 0 30px rgba(255, 255, 255, 0.5),
+      inset 0 0 30px rgba(180, 180, 255, 0.3);
+    filter: brightness(1.5);
+  }
+  8% { 
+    box-shadow: none;
+    filter: brightness(1);
+  }
+  100% { 
+    box-shadow: none;
+    filter: brightness(1);
+  }
+}
+
+@keyframes subtleLightning {
+  0% { 
+    background: var(--halloween-gradient-card);
+  }
+  3% { 
+    background: linear-gradient(135deg, 
+      rgba(26, 13, 26, 0.9) 0%, 
+      rgba(45, 25, 45, 0.95) 25%,
+      rgba(60, 40, 70, 0.98) 50%,
+      rgba(45, 25, 45, 0.95) 75%,
+      rgba(26, 13, 26, 0.9) 100%);
+  }
+  6% { 
+    background: var(--halloween-gradient-card);
+  }
+  100% { 
+    background: var(--halloween-gradient-card);
+  }
+}
+
+/* Lightning Effect Container */
+.lightning-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+  background: transparent !important;
+  opacity: 0 !important;
+  transition: none !important;
+}
+
+.lightning-overlay.active {
+  animation: lightningStrike 0.8s ease-out !important;
+}
+
+/* Body Lightning Effect */
+body.lightning-active {
+  animation: lightningFlicker 0.8s ease-out !important;
+}
+
+/* Card Lightning Enhancement */
+.layout-main-section.lightning-active,
+.frappe-card.lightning-active,
+.form-layout.lightning-active {
+  animation: subtleLightning 0.8s ease-out !important;
+}
+
+/* Lightning Effects */
+.lightning-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: transparent !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+  opacity: 0 !important;
+  transition: opacity 0.1s ease-in-out !important;
+}
+
+.lightning-overlay.active {
+  opacity: 1 !important;
+  animation: lightning-flash 0.8s ease-in-out !important;
+}
+
+@keyframes lightning-flash {
+  0% { 
+    opacity: 0; 
+    background: transparent; 
+  }
+  5% { 
+    opacity: 1; 
+    background: radial-gradient(
+      ellipse at 20% 10%,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(173, 216, 230, 0.06) 20%,
+      transparent 40%
+    );
+  }
+  8% { 
+    opacity: 0.3; 
+  }
+  12% { 
+    opacity: 1; 
+    background: radial-gradient(
+      ellipse at 80% 15%,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(173, 216, 230, 0.05) 25%,
+      transparent 50%
+    );
+  }
+  16% { 
+    opacity: 0.2; 
+  }
+  20% { 
+    opacity: 0.8; 
+    background: radial-gradient(
+      ellipse at 40% 5%,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(173, 216, 230, 0.04) 30%,
+      transparent 60%
+    );
+  }
+  100% { 
+    opacity: 0; 
+    background: transparent; 
+  }
+}
+
+/* Lightning effects on elements - but not on dialogs */
+.lightning-active:not(.modal):not(.modal-dialog):not(.modal-content) {
+  animation: element-lightning 0.8s ease-in-out !important;
+}
+
+@keyframes element-lightning {
+  0%, 100% { 
+    box-shadow: none !important;
+    filter: none !important;
+  }
+  5%, 12%, 20% { 
+    box-shadow: 
+      0 0 8px rgba(173, 216, 230, 0.25),
+      0 0 16px rgba(255, 255, 255, 0.08),
+      inset 0 0 8px rgba(173, 216, 230, 0.08) !important;
+    filter: brightness(1.08) contrast(1.03) !important;
+  }
+  8%, 16% { 
+    box-shadow: 
+      0 0 4px rgba(173, 216, 230, 0.15),
+      inset 0 0 4px rgba(255, 255, 255, 0.03) !important;
+    filter: brightness(1.02) !important;
+  }
+}
+
+/* Subtle background lightning for body */
+body.lightning-active {
+  animation: body-lightning 0.8s ease-in-out !important;
+}
+
+@keyframes body-lightning {
+  0%, 100% { 
+    background-color: var(--halloween-background) !important;
+  }
+  5%, 12%, 20% { 
+    background-color: #0f0a17 !important;
+  }
+  8%, 16% { 
+    background-color: #0d0815 !important;
   }
 }
 
